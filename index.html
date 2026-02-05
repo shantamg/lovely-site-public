@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lovely — Feel Closer. Communicate Better. Parent with Confidence.</title>
+    <meta
+      name="description"
+      content="Be one of the first parents to experience Lovely and help shape what it becomes."
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lovely-ai.com/" />
+    <meta property="og:title" content="Lovely — Feel Closer. Communicate Better. Parent with Confidence." />
+    <meta
+      property="og:description"
+      content="Be one of the first parents to experience Lovely and help shape what it becomes."
+    />
+    <meta property="og:image" content="/hero-placeholder.jpg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://lovely-ai.com/" />
+    <meta property="twitter:title" content="Lovely — Feel Closer. Communicate Better. Parent with Confidence." />
+    <meta
+      property="twitter:description"
+      content="Be one of the first parents to experience Lovely and help shape what it becomes."
+    />
+    <meta property="twitter:image" content="/hero-placeholder.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Lovely" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <!-- Mixpanel (async loader + init) -->
+    <script>
+      (function (f, b) {
+        if (!b.__SV) {
+          var e, g, i, h;
+          window.mixpanel = b;
+          b._i = [];
+          b.init = function (a, c, d) {
+            function k(a, b) {
+              var c = b.split('.');
+              2 == c.length && ((a = a[c[0]]), (b = c[1]));
+              a[b] = function () {
+                a.push([b].concat(Array.prototype.slice.call(arguments, 0)));
+              };
+            }
+            var j = b;
+            'undefined' !== typeof d ? (j = b[d] = []) : (d = 'mixpanel');
+            j.people = j.people || [];
+            j.toString = function (a) {
+              var b = 'mixpanel';
+              'mixpanel' !== d && (b += '.' + d);
+              a || (b += ' (stub)');
+              return b;
+            };
+            j.people.toString = function () {
+              return j.toString(1) + '.people (stub)';
+            };
+            i =
+              'disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset opt_in_batch opt_out_batch has_opted_in has_opted_out clear_opt_in_out people.set people.set_once people.unset people.increment people.append people.track_charge people.clear_charges people.delete_user people.remove'.split(
+                ' ',
+              );
+            for (h = 0; h < i.length; h++) k(j, i[h]);
+            b._i.push([a, c, d]);
+          };
+          b.__SV = 1.2;
+          e = f.createElement('script');
+          e.type = 'text/javascript';
+          e.async = !0;
+          e.src =
+            'undefined' !== typeof MIXPANEL_CUSTOM_LIB_URL
+              ? MIXPANEL_CUSTOM_LIB_URL
+              : 'https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';
+          g = f.getElementsByTagName('script')[0];
+          g.parentNode.insertBefore(e, g);
+        }
+      })(document, window.mixpanel || []);
+
+      // --- Initialize Mixpanel with YOUR token ---
+      mixpanel.init('548933a907fee3b8e85efb90e769c49d', {
+        debug: true,
+        track_pageview: false, // You are tracking this manually
+      });
+      // Identify early on page load for returning users so Website Visit carries user_id
+      (function () {
+        try {
+          if (window.mixpanel) {
+            const uuid = window.localStorage.getItem('lovely_user_uuid');
+            if (uuid) {
+              window.mixpanel.identify(uuid);
+              window.mixpanel.register({ user_id: uuid });
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      /* ===================
+       CSS Variables
+       =================== */
+      :root {
+        --bg: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --card: #1f2937;
+        --border: #334155;
+        --accent-1: #a6b4fd;
+        --accent-2: #a7f3d0;
+        --primary: var(--accent-1);
+        --primary-contrast: #0b1220;
+        --focus: var(--accent-2);
+        --header-height: 72px;
+      }
+
+      /* ===================
+       Base Styles
+       =================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family:
+          'Inter',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* ===================
+       Typography
+       =================== */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+      }
+
+      h2 {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+      }
+
+      h3 {
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+        font-weight: 700;
+      }
+
+      p {
+        font-weight: 400;
+        max-width: 65ch;
+      }
+
+      .large-text {
+        font-size: clamp(1.125rem, 2vw, 1.375rem);
+        line-height: 1.5;
+        margin: 0 auto;
+      }
+
+      /* ===================
+       Layout Utilities
+       =================== */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      @media (min-width: 768px) {
+        .section {
+          padding: 6rem 0;
+        }
+      }
+
+      /* ===================
+       Header
+       =================== */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: rgba(17, 24, 39, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        transition: background-color 0.3s ease;
+      }
+
+      .header.scrolled {
+        background-color: rgba(17, 24, 39, 0.95);
+      }
+
+      .header-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--header-height);
+      }
+
+      @media (max-width: 680px) {
+        .header-container {
+          justify-content: center;
+        }
+
+        .header-container nav {
+          display: none;
+        }
+      }
+
+      .logo-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .logo {
+        height: 40px;
+        width: auto;
+      }
+
+      .logo-text {
+        height: 28px;
+        width: auto;
+        margin-left: 1.5rem;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.625rem 1.5rem;
+        background-color: var(--primary);
+        color: var(--primary-contrast);
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 8px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        min-height: 44px;
+      }
+
+      .header-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(166, 180, 253, 0.3);
+      }
+
+      .header-cta:focus {
+        outline: none;
+        outline-offset: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .header-cta:hover {
+          transform: none;
+        }
+      }
+
+      /* ===================
+       Hero Section
+       =================== */
+      .hero {
+        padding: 3rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      @media (min-width: 768px) {
+        .hero {
+          padding: 5rem 0 6rem;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (min-width: 805px) {
+        .hero-grid {
+          grid-template-columns: auto 1fr;
+          gap: 3rem;
+          align-items: stretch;
+        }
+      }
+
+      .hero-content {
+        padding-left: 2rem;
+        padding-right: 2rem;
+        max-width: 540px;
+      }
+
+      @media (min-width: 805px) {
+        .hero-content {
+          padding-left: 0;
+          padding-right: 0;
+        }
+      }
+
+      .hero-content h1 {
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-subtext {
+        margin-bottom: 2rem;
+        color: var(--text);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2rem;
+        background-color: var(--primary);
+        color: var(--primary-contrast);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.125rem;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        min-height: 56px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(166, 180, 253, 0.4);
+      }
+
+      .btn-primary:focus {
+        outline: none;
+        outline-offset: 0;
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.125rem;
+        padding: 1rem;
+        border-radius: 8px;
+        transition: color 0.2s ease;
+      }
+
+      .btn-secondary:hover {
+        color: var(--text);
+      }
+
+      .btn-secondary:focus {
+        outline: none;
+        outline-offset: 0;
+      }
+
+      .btn-primary:focus-visible,
+      .btn-secondary:focus-visible,
+      .header-cta:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
+
+      .trust-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      .badge-icon {
+        width: 20px;
+        height: 20px;
+        fill: var(--primary);
+      }
+
+      .hero-media {
+        position: relative;
+        border-radius: 0;
+        overflow: hidden;
+        background: none;
+        max-width: 280px;
+        max-height: 504px;
+        margin: 0 0 0 2em;
+      }
+
+      @media (min-width: 805px) {
+        .hero-media {
+          max-width: 336px;
+          max-height: none;
+          height: 100%;
+          margin: 0 0 0 2em;
+          padding-right: 0;
+        }
+      }
+
+      .video-caption {
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      .video-caption-title {
+        color: var(--text);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: none;
+      }
+
+      .video-caption-author {
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-style: italic;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-media::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(135deg, rgba(166, 180, 253, 0.15), transparent, rgba(167, 243, 208, 0.15));
+          animation: gradient-shift 8s ease infinite;
+        }
+      }
+
+      @keyframes gradient-shift {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: translate(0, 0);
+        }
+        50% {
+          opacity: 1;
+          transform: translate(10px, 10px);
+        }
+      }
+
+      .hero-media img,
+      .hero-media video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: relative;
+        z-index: 1;
+      }
+
+      .media-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        background-color: var(--card);
+        color: var(--muted);
+        font-weight: 500;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===================
+       What Is Section
+       =================== */
+      .what-is {
+        background-color: rgba(31, 41, 55, 0.5);
+      }
+
+      .what-is-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .what-is-content p {
+        margin: 0 auto 1.5rem;
+        font-size: 1.125rem;
+      }
+
+      /* ===================
+       Value Props
+       =================== */
+      .value-props-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      @media (min-width: 640px) {
+        .value-props-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 968px) {
+        .value-props-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .value-card {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .value-card:hover {
+          transform: none;
+        }
+      }
+
+      .value-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 1rem;
+        fill: var(--primary);
+      }
+
+      .value-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .value-card p {
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+
+      /* ===================
+       How It Works
+       =================== */
+      .how-it-works {
+        text-align: center;
+        padding: 4rem 0;
+      }
+
+      .how-it-works h2 {
+        margin-bottom: 3rem;
+      }
+
+      /* Video Section */
+      .how-it-works-video {
+        max-width: 800px;
+        margin: 0 auto 4rem;
+      }
+
+      .video-card {
+        position: relative;
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      .video-wrapper {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .video-wrapper video {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* iPhone + Steps Layout */
+      .how-it-works-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      /* Desktop Layout */
+      @media (min-width: 968px) {
+        .how-it-works-layout {
+          flex-direction: row;
+          gap: 4rem;
+          align-items: center;
+          padding: 0 1.5rem;
+        }
+      }
+
+      /* Left: Steps */
+      .steps-side {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+        max-width: 600px;
+        justify-content: center;
+      }
+
+      /* Right: iPhone Screenshot */
+      .screenshot-side {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100vw;
+        /* The standard -50vw + 50% formula breaks out too far left due to nested padding.
+           Adjusting by approximately 11vw (the difference between 50vw and 39vw that worked)
+           accounts for the .container (1.5rem) and .how-it-works-layout (1rem) padding. */
+        margin-left: calc(-39vw + 50%);
+        min-height: 600px;
+        background-image: url('assets/images/screenshot-home.png');
+        background-repeat: no-repeat;
+        background-position: 50% center;
+        background-size: 900px auto;
+      }
+
+      @media (min-width: 968px) {
+        .screenshot-side {
+          width: 100%;
+          margin-left: 0;
+          max-width: 500px;
+          background-size: 900px auto;
+        }
+      }
+
+      /* Individual Step Cards */
+      .step {
+        background-color: var(--card);
+        border: 2px solid rgba(166, 180, 253, 0.2);
+        border-radius: 16px;
+        padding: 0;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: left;
+      }
+
+      .step:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        border-color: rgba(166, 180, 253, 0.5);
+      }
+
+      .step-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem;
+      }
+
+      .step-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        background: linear-gradient(135deg, #a6b4fd, #a7f3d0);
+        color: #1f2937;
+        font-size: 1.5rem;
+        font-weight: 800;
+        border-radius: 50%;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .step:hover .step-number {
+        transform: scale(1.1);
+      }
+
+      .step-content {
+        flex: 1;
+      }
+
+      .step-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+      }
+
+      .step-content p {
+        color: var(--muted);
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 967px) {
+        .how-it-works-layout {
+          padding: 0 1rem;
+        }
+
+        .step-inner {
+          padding: 1.5rem 1rem;
+        }
+
+        .step-number {
+          width: 48px;
+          height: 48px;
+          min-width: 48px;
+          font-size: 1.25rem;
+        }
+
+        .step-content h3 {
+          font-size: 1.125rem;
+        }
+      }
+
+      /* ===================
+       Early Innovator Offer
+       =================== */
+      .offer {
+        background: linear-gradient(135deg, rgba(166, 180, 253, 0.1), rgba(167, 243, 208, 0.05));
+        border: 2px solid var(--primary);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .offer h2 {
+        margin-bottom: 1.5rem;
+      }
+
+      .offer p {
+        font-size: 1.125rem;
+        margin: 0 auto 1.5rem;
+      }
+
+      .offer-note {
+        display: inline-block;
+        background-color: var(--card);
+        color: var(--primary);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-top: 1rem;
+      }
+
+      /* ===================
+       Social Proof
+       =================== */
+      .social-proof {
+        text-align: center;
+        background-color: rgba(31, 41, 55, 0.3);
+      }
+
+      .testimonials {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 3rem;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (min-width: 768px) {
+        .testimonials {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .testimonial {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: left;
+      }
+
+      .testimonial-quote {
+        font-size: 1.0625rem;
+        font-style: italic;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+
+      .testimonial-author {
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .logo-strip {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        margin-top: 3rem;
+        opacity: 0.5;
+      }
+
+      .logo-strip-placeholder {
+        width: 120px;
+        height: 40px;
+        background-color: var(--border);
+        border-radius: 4px;
+      }
+
+      /* ===================
+       Signup Section
+       =================== */
+      .signup {
+        text-align: center;
+      }
+
+      .signup-intro {
+        max-width: 800px;
+        margin: 2rem auto 3rem;
+      }
+
+      .signup-intro .large-text {
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+      }
+
+      .requirements {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: left;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .requirements h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        color: var(--text);
+      }
+
+      .requirements-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .requirements-list li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1rem;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .requirements-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .requirements-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--focus);
+        font-weight: bold;
+        font-size: 1.25rem;
+      }
+
+      .signup-form-container {
+        max-width: 500px;
+        margin: 3rem auto 0;
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.9375rem;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        background-color: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.2s ease;
+        min-height: 48px;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(166, 180, 253, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: var(--muted);
+      }
+
+      .form-submit {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+
+      .consent-text {
+        margin-top: 1.5rem;
+        font-size: 0.8125rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .consent-text a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .consent-text a:hover {
+        text-decoration: underline;
+      }
+
+      .consent-text a:focus {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .form-success {
+        display: none;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 2px solid #fff;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .form-success.visible {
+        display: block;
+      }
+
+      /* ===================
+       Footer
+       =================== */
+      .footer {
+        background-color: rgba(15, 23, 42, 0.8);
+        border-top: 1px solid var(--border);
+        padding: 3rem 0 2rem;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+      }
+
+      .footer-link {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        transition: color 0.2s ease;
+      }
+
+      .footer-link:hover {
+        color: var(--text);
+      }
+
+      .footer-link:focus {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      @media (min-width: 768px) {
+        .social-icons {
+          justify-content: flex-end;
+        }
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--card);
+        border-radius: 50%;
+        color: var(--muted);
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .social-icon:hover {
+        background-color: var(--primary);
+        color: var(--primary-contrast);
+      }
+
+      .social-icon:focus {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .social-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      .footer-bottom {
+        margin-top: 2rem;
+        padding-top: 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .footer-bottom p {
+        max-width: none;
+        margin: 0 auto;
+      }
+
+      /* ===================
+       Accessibility
+       =================== */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Focus visible for keyboard navigation */
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="container">
+        <div class="header-container">
+          <a href="#top" class="logo-link" aria-label="Lovely home">
+            <svg
+              class="logo"
+              width="511"
+              height="511"
+              viewBox="216 0 511 511"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M391.899 0.000976562C428.722 -0.131135 462.914 11.193 491.098 30.6191L449.873 72.1416C432.815 62.5074 413.096 57.038 392.104 57.1133C364.568 57.2124 339.291 66.8353 319.382 82.8496L319.385 83.6768C303.147 96.9043 290.411 114.225 282.627 134.297C279.705 142.405 277.653 150.927 276.587 159.752L275.735 159.755C275.457 161.478 275.21 163.214 275 164.963L274.826 166.453C271.237 198.165 271.626 254.666 273.581 312.077C275.381 364.935 278.421 416.57 280.313 446.042C309.798 447.723 361.453 450.391 414.322 451.811C415.67 451.847 417.019 451.882 418.365 451.916L418.366 452.22L429.485 452.179C466.148 452.981 501.563 453.061 529.392 451.82L564.54 451.693C622.717 447.677 668.564 399.108 668.352 339.954C668.13 278.315 617.981 228.527 556.343 228.748C494.704 228.97 444.916 279.117 445.137 340.756C445.143 342.402 445.186 344.04 445.263 345.668L390.647 345.864C390.594 344.233 390.563 342.595 390.557 340.952C390.227 249.17 464.365 174.497 556.147 174.167C647.93 173.838 722.602 247.976 722.933 339.758C723.251 428.518 653.925 501.273 566.349 506.268C529.655 510.622 469.29 510.417 412.79 508.9C354.343 507.331 297.525 504.265 269.631 502.63H269.625C266.972 502.474 263.322 502.28 260.076 501.83C256.41 501.321 251.33 500.269 245.967 497.387H245.965C238.915 493.597 233.061 487.788 229.217 480.756C226.298 475.417 225.207 470.347 224.671 466.682C224.196 463.434 223.976 459.786 223.802 457.128H223.803C221.967 429.246 218.494 372.453 216.505 314.021C214.541 256.337 213.915 194.615 218.298 158.147C220.153 142.718 223.854 127.982 229.168 114.143C253.461 47.7583 317.075 0.270077 391.899 0.000976562Z"
+                fill="#A6B4FD"
+              />
+            </svg>
+            <svg
+              class="logo-text"
+              width="938"
+              height="180"
+              viewBox="0 654 938 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M411.274 791.792L470.854 656.492H492.086L412.574 833.823H410.191L331.005 656.492H351.912L411.274 791.792ZM222.697 654C272.094 654 312.5 694.406 312.5 743.911C312.5 793.091 272.094 833.39 222.589 833.39C173.409 833.389 133.003 793.091 133.003 743.911C133.003 694.406 173.409 654 222.697 654ZM19.7158 811.508H105.293V831.114H0V656.492H19.7158V811.508ZM637.98 675.883H555.11V731.129H626.932V750.845H555.11V811.508H637.98V831.114H535.396V656.492H637.98V675.883ZM711.189 811.508H796.768V831.114H691.475V656.492H711.189V811.508ZM866.399 734.921L915.797 656.492H938.004L876.149 756.911V831.114H856.542V756.911L794.904 656.492H817.003L866.399 734.921ZM222.589 673.824C184.242 673.824 152.936 705.347 152.936 743.803C152.936 782.15 184.241 813.457 222.589 813.457C261.153 813.457 292.568 782.15 292.568 743.803C292.568 705.347 261.153 673.824 222.589 673.824Z"
+                fill="white"
+              />
+            </svg>
+          </a>
+          <nav aria-label="Primary navigation">
+            <a href="#signup" class="header-cta">Join First Circle Early Access</a>
+            <a href="#how-it-works" class="btn-secondary">How it works</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero section" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-media">
+              <img src="assets/images/special-time.png" alt="Parent and child enjoying special time together" />
+            </div>
+
+            <div class="hero-content">
+              <h2 id="hero-heading">Feel Closer. <br />Communicate Better. <br />Parent with Confidence.</h2>
+              <p class="hero-subtext large-text">
+                We invite you to be part of Lovely — a new way for your family to thrive.
+              </p>
+
+              <div class="trust-badges">
+                <div class="badge">
+                  <svg class="badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"
+                    />
+                  </svg>
+                  <span>Private & secure</span>
+                </div>
+                <div class="badge">
+                  <svg class="badge-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span>Backed by research</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What Is Lovely Section -->
+      <section id="what-is" class="what-is section" aria-labelledby="what-is-heading">
+        <div class="container">
+          <div class="what-is-content">
+            <h2 id="what-is-heading">What is Lovely</h2>
+            <p>
+              Lovely is a parenting coach that turns everyday moments into opportunities for connection. With five
+              minutes of play a day, Lovely listens, learns, and offers personalized and proven feedback. Lovely
+              strengthens your bond with your child, reduces stress, and brings more joy into daily life, one
+              interaction at a time.
+            </p>
+          </div>
+        </div>
+
+        <div class="container">
+          <h2 id="value-props-heading" class="sr-only">Why Choose Lovely</h2>
+          <div class="value-props-grid">
+            <div class="value-card">
+              <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+              <h3>Gentle, personalized coaching</h3>
+              <p>Get feedback tailored to your unique family dynamics and parenting style.</p>
+            </div>
+
+            <div class="value-card">
+              <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
+                />
+              </svg>
+              <h3>Built for real life</h3>
+              <p>A foundation of 5 minutes of specialized play a day fits seamlessly into your schedule.</p>
+            </div>
+
+            <div class="value-card">
+              <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 8l7 3.82 7-3.82-7-3.82L5 11zm7 6l-6-3.28v4.16L12 21l6-3.12v-4.16L12 17z"
+                />
+              </svg>
+              <h3>Research-informed guidance</h3>
+              <p>Built on proven methods in child development and positive parenting for young children.</p>
+            </div>
+
+            <div class="value-card">
+              <svg class="value-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"
+                />
+              </svg>
+              <h3>Private by design</h3>
+              <p>Your family's data is protected with industry-leading security.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="how-it-works section" aria-labelledby="how-it-works-heading">
+        <div class="container">
+          <h2 id="how-it-works-heading">How It Works</h2>
+
+          <!-- Video Section -->
+          <div class="how-it-works-video">
+            <div class="video-card">
+              <div class="video-wrapper">
+                <video controls playsinline poster="welcome-poster.png">
+                  <source src="welcome.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quantify Section -->
+          <div style="max-width: 800px; margin: 0 auto 4rem; text-align: center">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text)">Quantify Basic Parenting Skills</h3>
+            <p style="font-size: 1.125rem; color: var(--text); margin: 0 auto">
+              Practice and quantify important skills that help you deepen a connection with your child. Lovely will help
+              you over practice skills that will be useful in your daily life.
+            </p>
+          </div>
+
+          <!-- iPhone + Steps Layout -->
+          <div class="how-it-works-layout">
+            <!-- Left: Steps in Cascade/Pyramid Layout -->
+            <div class="steps-side">
+              <!-- Step 1 -->
+              <div class="step step-1">
+                <div class="step-inner">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h3>Record 5 minutes of play each day</h3>
+                    <p>Simply capture natural playtime moments with your child using your phone.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="step step-2">
+                <div class="step-inner">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h3>Lovely listens and learns</h3>
+                    <p>Our Lovely technology processes interactions to understand your family's unique dynamics.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="step step-3">
+                <div class="step-inner">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h3>Get gentle, personalized feedback</h3>
+                    <p>Receive actionable insights to deepen connection and build confidence.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: iPhone Screenshot -->
+            <div class="screenshot-side"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof Section -->
+      <section class="social-proof section" aria-labelledby="social-proof-heading">
+        <div class="container">
+          <h2 id="social-proof-heading">What Parents Are Saying</h2>
+          <div class="testimonials">
+            <div class="testimonial">
+              <p class="testimonial-quote">
+                "Lovely coaching has transformed how I connect with my children. I feel more confident in my parenting
+                and see the benefits of our playtime spilling over into other parts of our daily routine. "
+              </p>
+              <p class="testimonial-author">— Sarah M., Parent of 2</p>
+            </div>
+
+            <div class="testimonial">
+              <p class="testimonial-quote">
+                "It is incredible to believe that just 5 minutes a day has made such a difference. The feedback is
+                gentle, practical, and genuinely helpful."
+              </p>
+              <p class="testimonial-author">— James L., First-time Dad</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signup Section -->
+      <section id="signup" class="signup section" aria-labelledby="signup-heading">
+        <div class="container">
+          <h2 id="signup-heading">Join Lovely's First Circle Early Access</h2>
+
+          <div class="signup-intro">
+            <p class="large-text">
+              By joining now you will become part of Lovely's First Circle—our founding community helping shape our
+              technology. Those who complete our 14-day special time coaching period will be invited to exclusive First
+              Circle Early Access events with Dr. Cheryl McNeil, world-renowned parenting expert, and Peter Arvai,
+              founder of Lovely, as well as upcoming Lovely updates and releases.
+            </p>
+
+            <div class="requirements">
+              <h3>Who we're looking for:</h3>
+              <ul class="requirements-list">
+                <li>A parent with at least one child ages 2–10 years old</li>
+                <li>Already uses wellness/fitness/mindfulness apps (e.g., Calm, Fitbit, Headspace, Noom)</li>
+                <li>Strong interest in parenting and family information</li>
+                <li>Daily commitment of time for brief practice for 14 days</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="signup-form-container">
+            <form id="signup-form" aria-label="Sign up form">
+              <div class="form-group">
+                <label for="first-name" class="form-label">First Name</label>
+                <input
+                  type="text"
+                  id="first-name"
+                  name="first_name"
+                  class="form-input"
+                  placeholder="Enter your first name"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="last-name" class="form-label">Last Name</label>
+                <input
+                  type="text"
+                  id="last-name"
+                  name="last_name"
+                  class="form-input"
+                  placeholder="Enter your last name"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-input"
+                  placeholder="(555) 555-5555"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <!-- Cloudflare Turnstile Widget (Invisible Mode) -->
+              <div class="form-group">
+                <div
+                  class="cf-turnstile"
+                  data-sitekey="0x4AAAAAAB7uFJHCxaAnZzGw"
+                  data-theme="dark"
+                  data-appearance="interaction-only"
+                ></div>
+              </div>
+
+              <button type="submit" class="btn-primary form-submit">Join</button>
+            </form>
+
+            <div class="form-success" role="status" aria-live="polite" aria-atomic="true">
+              <h3 id="success-heading" style="margin-bottom: 1rem">Thank you for participating!</h3>
+              <p id="success-message-1" style="margin-bottom: 1rem">
+                We're excited to have you as one of our early innovators.
+              </p>
+              <p id="success-message-2" style="margin-bottom: 1.5rem">
+                To get the app, please fill out the Lovely Screening and Consent form.
+              </p>
+
+              <a href="/screening-and-consent/" class="btn-primary" style="display: inline-block; margin: 0 auto">
+                Complete Screening and Consent Form
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year"></span> Lovely. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mixpanel event tracking
+      (function () {
+        try {
+          if (window.mixpanel) {
+            // Helper: extract UTM params
+            const url = new URL(window.location.href);
+            const utm = {
+              utm_source: url.searchParams.get('utm_source') || undefined,
+              utm_medium: url.searchParams.get('utm_medium') || undefined,
+              utm_campaign: url.searchParams.get('utm_campaign') || undefined,
+              utm_term: url.searchParams.get('utm_term') || undefined,
+              utm_content: url.searchParams.get('utm_content') || undefined,
+            };
+
+            // Anonymous visit event
+            window.mixpanel.track('Website Visit', {
+              path: window.location.pathname,
+              referrer: document.referrer || undefined,
+              ...utm,
+            });
+          }
+        } catch (e) {
+          // no-op in case Mixpanel fails
+          console.error('Mixpanel track error:', e);
+        }
+      })();
+
+      // Configuration
+      const BACKEND_URL =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+          ? 'http://localhost:3000'
+          : 'https://lovely-mind-api.onrender.com';
+
+      // Set current year in footer
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // Header scroll effect
+      const header = document.querySelector('.header');
+      let lastScroll = 0;
+
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Phone number formatting
+      const phoneInput = document.getElementById('phone');
+
+      phoneInput.addEventListener('input', e => {
+        let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+
+        if (value.length > 10) {
+          value = value.slice(0, 10);
+        }
+
+        let formatted = '';
+        if (value.length > 0) {
+          formatted = '(' + value.substring(0, 3);
+          if (value.length >= 3) {
+            formatted += ') ' + value.substring(3, 6);
+          }
+          if (value.length >= 6) {
+            formatted += '-' + value.substring(6, 10);
+          }
+        }
+
+        e.target.value = formatted;
+      });
+
+      // Form handling
+      const form = document.getElementById('signup-form');
+      const successMessage = document.querySelector('.form-success');
+      const submitButton = form.querySelector('button[type="submit"]');
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        // Disable submit button to prevent double submission
+        submitButton.disabled = true;
+        submitButton.textContent = 'Submitting...';
+
+        try {
+          const firstName = document.getElementById('first-name').value;
+          const lastName = document.getElementById('last-name').value;
+          const phone = document.getElementById('phone').value;
+
+          // Get Turnstile token (or use dev mode token for localhost)
+          let turnstileResponse = 'dev-mode-token';
+
+          if (window.turnstile && typeof window.turnstile.getResponse === 'function') {
+            try {
+              turnstileResponse = turnstile.getResponse();
+              if (!turnstileResponse) {
+                turnstileResponse = 'dev-mode-token'; // Fallback for localhost
+              }
+            } catch (e) {
+              console.log('Turnstile not available, using dev mode');
+              turnstileResponse = 'dev-mode-token';
+            }
+          }
+
+          // Strip formatting from phone number
+          const phoneDigits = phone.replace(/\D/g, '');
+
+          // Send to backend
+          const response = await fetch(`${BACKEND_URL}/api/public/pre-mvp-signup`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              first_name: firstName,
+              last_name: lastName,
+              phone: phoneDigits,
+              turnstile_token: turnstileResponse,
+              mp_distinct_id:
+                window.mixpanel && typeof window.mixpanel.get_distinct_id === 'function'
+                  ? window.mixpanel.get_distinct_id()
+                  : undefined,
+            }),
+          });
+
+          const data = await response.json();
+
+          // Handle duplicate success (200 OK with duplicate flag)
+          if (response.ok && data?.success && data?.duplicate) {
+            // Alias+identify (same as duplicate branch)
+            if (window.mixpanel && data?.uuid) {
+              try {
+                window.localStorage.setItem('lovely_user_uuid', data.uuid);
+                const flag = `mp_aliased_${data.uuid}`;
+                if (!localStorage.getItem(flag) && typeof window.mixpanel.alias === 'function') {
+                  window.mixpanel.alias(data.uuid);
+                  localStorage.setItem(flag, '1');
+                }
+                window.mixpanel.identify(data.uuid);
+                window.mixpanel.register({ user_id: data.uuid });
+                window.mixpanel.people &&
+                  window.mixpanel.people.set({
+                    first_name: firstName,
+                    last_name: lastName,
+                    phone: phoneDigits,
+                    source: 'website',
+                  });
+              } catch (e) {}
+            }
+
+            // Check if user has already completed consent (from API response)
+            if (data.consent_completed) {
+              // Redirect directly to app download
+              window.location.href = '/app/';
+              return;
+            }
+
+            // Show success message with "already registered" text
+            document.getElementById('success-heading').textContent = 'Welcome back!';
+            document.getElementById('success-message-1').textContent =
+              "You're already registered for our Early Access program.";
+            document.getElementById('success-message-2').textContent =
+              'To get the app, please fill out the Lovely Screening and Consent form.';
+
+            form.style.display = 'none';
+            successMessage.classList.add('visible');
+            successMessage.focus();
+            return;
+          }
+
+          if (!response.ok && !data?.success) {
+            // Check if this is a duplicate registration error
+            const isDuplicate =
+              data.error &&
+              (data.error.toLowerCase().includes('already') ||
+                data.error.toLowerCase().includes('duplicate') ||
+                data.error.toLowerCase().includes('exists'));
+
+            if (isDuplicate) {
+              // If backend included uuid for existing users, identify and alias (once) in Mixpanel
+              if (window.mixpanel && data?.uuid) {
+                try {
+                  window.localStorage.setItem('lovely_user_uuid', data.uuid);
+                  // Alias once per-user to stitch the local anonymous id to UUID
+                  const flag = `mp_aliased_${data.uuid}`;
+                  if (!localStorage.getItem(flag) && typeof window.mixpanel.alias === 'function') {
+                    window.mixpanel.alias(data.uuid);
+                    localStorage.setItem(flag, '1');
+                  }
+                  window.mixpanel.identify(data.uuid);
+                  window.mixpanel.register({ user_id: data.uuid });
+                  window.mixpanel.people &&
+                    window.mixpanel.people.set({
+                      first_name: firstName,
+                      last_name: lastName,
+                      phone: phoneDigits,
+                      source: 'website',
+                    });
+                } catch (e) {}
+              }
+
+              // Check if user has already completed consent (from API response if available)
+              if (data?.consent_completed) {
+                // Redirect directly to app download
+                window.location.href = '/app/';
+                return;
+              }
+
+              // Show success message with "already registered" text
+              document.getElementById('success-heading').textContent = 'Welcome back!';
+              document.getElementById('success-message-1').textContent =
+                "You're already registered for our Early Access program.";
+              document.getElementById('success-message-2').textContent =
+                'To get the app, please fill out the Lovely Screening and Consent form.';
+
+              form.style.display = 'none';
+              successMessage.classList.add('visible');
+              successMessage.focus();
+              console.log('User already registered, showing screening form');
+              return;
+            }
+
+            // Handle other errors with alert
+            alert(data.error || 'Failed to sign up. Please try again.');
+            submitButton.disabled = false;
+            submitButton.textContent = 'Join Early Access';
+
+            // Reset Turnstile widget (if available)
+            if (window.turnstile && typeof window.turnstile.reset === 'function') {
+              try {
+                turnstile.reset();
+              } catch (e) {
+                console.log('Could not reset Turnstile widget');
+              }
+            }
+            return;
+          }
+
+          // Success! Show thank you message with default text
+          document.getElementById('success-heading').textContent = 'Thank you for participating!';
+          document.getElementById('success-message-1').textContent =
+            "We're excited to have you as one of our early innovators.";
+          document.getElementById('success-message-2').textContent =
+            'To get the app, please fill out the Lovely Screening and Consent form.';
+
+          form.style.display = 'none';
+          successMessage.classList.add('visible');
+          successMessage.focus();
+
+          console.log('Signup successful:', data);
+
+          // Identify user with Mixpanel (registration event is tracked by backend)
+          if (window.mixpanel && data?.uuid) {
+            try {
+              window.localStorage.setItem('lovely_user_uuid', data.uuid);
+              // First signup on web: perform alias to stitch anonymous/device id to UUID (Original mode)
+              if (typeof window.mixpanel.alias === 'function') {
+                const flag = `mp_aliased_${data.uuid}`;
+                if (!localStorage.getItem(flag)) {
+                  window.mixpanel.alias(data.uuid);
+                  localStorage.setItem(flag, '1');
+                }
+              }
+              window.mixpanel.identify(data.uuid);
+              window.mixpanel.register({ user_id: data.uuid });
+              window.mixpanel.people &&
+                window.mixpanel.people.set({
+                  first_name: firstName,
+                  last_name: lastName,
+                  phone: phoneDigits,
+                  source: 'website',
+                });
+            } catch (e) {}
+          }
+        } catch (error) {
+          console.error('Signup error:', error);
+          alert('Network error. Please check your connection and try again.');
+          submitButton.disabled = false;
+          submitButton.textContent = 'Join Early Access';
+        }
+      });
+
+      // Smooth scroll for anchor links (fallback for older browsers)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+
+          e.preventDefault();
+          const target = document.querySelector(href);
+
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

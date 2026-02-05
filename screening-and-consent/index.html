@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lovely Screening and Consent</title>
+    <meta name="description" content="Complete your screening and consent form to access Lovely" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Lovely" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --card: #1f2937;
+        --border: #334155;
+        --accent-1: #a6b4fd;
+        --accent-2: #a7f3d0;
+        --primary: var(--accent-1);
+        --primary-contrast: #0b1220;
+        --focus: var(--accent-2);
+        --error: #ef4444;
+        --header-height: 72px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Header */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: rgba(17, 24, 39, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--header-height);
+      }
+
+      .logo-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .logo {
+        height: 40px;
+        width: auto;
+      }
+
+      .logo-text {
+        height: 28px;
+        width: auto;
+        margin-left: 1.5rem;
+      }
+
+      /* Container */
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+
+      h1 {
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        font-weight: 800;
+        margin-bottom: 1rem;
+      }
+
+      .intro-text {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        color: var(--muted);
+      }
+
+      .intro-text strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .benefits-list,
+      .requirements-list {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0;
+      }
+
+      .benefits-list li,
+      .requirements-list li {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 0.75rem;
+        color: var(--text);
+      }
+
+      .benefits-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--focus);
+        font-weight: bold;
+        font-size: 1.25rem;
+      }
+
+      /* Form */
+      .form-card {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2.5rem;
+        margin-top: 2rem;
+      }
+
+      .form-section {
+        margin-bottom: 2.5rem;
+      }
+
+      .form-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .form-section-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 0.9375rem;
+      }
+
+      .required {
+        color: var(--error);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        background-color: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.2s ease;
+      }
+
+      /* Fix date picker icon visibility on dark background */
+      input[type='date']::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(166, 180, 253, 0.1);
+      }
+
+      .form-input.error,
+      .form-select.error {
+        border-color: var(--error);
+      }
+
+      .error-message {
+        color: var(--error);
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+        display: none;
+      }
+
+      .error-message.visible {
+        display: block;
+      }
+
+      /* Checkboxes and Radio Buttons */
+      .checkbox-group,
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .checkbox-label,
+      .radio-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 400;
+      }
+
+      .checkbox-input,
+      .radio-input {
+        margin-right: 0.75rem;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .checkbox-input:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .checkbox-label:has(input:disabled) {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .checkbox-label:has(input:disabled) span {
+        color: var(--muted);
+      }
+
+      /* App Usage Matrix Table */
+      .table-container {
+        overflow-x: auto;
+        margin-top: 1rem;
+      }
+
+      .usage-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+      }
+
+      .usage-table th,
+      .usage-table td {
+        padding: 0.75rem 0.5rem;
+        text-align: center;
+        border: 1px solid var(--border);
+      }
+
+      .usage-table th {
+        background-color: var(--card);
+        font-weight: 600;
+      }
+
+      .usage-table th:first-child {
+        text-align: left;
+        min-width: 200px;
+      }
+
+      .usage-table td:first-child {
+        text-align: left;
+        font-weight: 500;
+      }
+
+      /* Mobile: Vertical list with selects */
+      .usage-list-mobile {
+        display: none;
+      }
+
+      .usage-item-mobile {
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .usage-item-label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .table-container {
+          display: none;
+        }
+
+        .usage-list-mobile {
+          display: block;
+        }
+      }
+
+      /* Consent Modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.75);
+        z-index: 2000;
+        overflow-y: auto;
+      }
+
+      .modal-overlay.visible {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .modal-content {
+        background-color: var(--card);
+        border-radius: 16px;
+        max-width: 800px;
+        width: 100%;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .modal-body {
+        padding: 1.5rem;
+        overflow-y: auto;
+        flex: 1;
+        font-size: 0.9375rem;
+        line-height: 1.7;
+      }
+
+      .modal-body h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 1.125rem;
+      }
+
+      .modal-body p {
+        margin-bottom: 1rem;
+      }
+
+      .modal-footer {
+        padding: 1.5rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: center;
+      }
+
+      .modal-close-btn {
+        padding: 0.875rem 2rem;
+        background-color: var(--primary);
+        color: var(--primary-contrast);
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: not-allowed;
+        opacity: 0.5;
+        transition: opacity 0.2s ease;
+      }
+
+      .modal-close-btn.can-close {
+        cursor: pointer;
+        opacity: 1;
+      }
+
+      .modal-close-btn.can-close:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(166, 180, 253, 0.3);
+      }
+
+      .scroll-notice {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-style: italic;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2rem;
+        background-color: var(--primary);
+        color: var(--primary-contrast);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.125rem;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        width: 100%;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(166, 180, 253, 0.4);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-link {
+        background: none;
+        border: none;
+        color: var(--primary);
+        text-decoration: underline;
+        cursor: pointer;
+        font-size: inherit;
+        padding: 0;
+      }
+
+      .btn-link:hover {
+        color: var(--text);
+      }
+
+      /* Success Message */
+      .success-message {
+        display: none;
+        background-color: rgba(167, 243, 208, 0.1);
+        border: 2px solid var(--focus);
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      .success-message.visible {
+        display: block;
+      }
+
+      .success-message h2 {
+        color: var(--focus);
+        margin-bottom: 1rem;
+      }
+
+      .success-message p {
+        margin-bottom: 1.5rem;
+      }
+
+      @media (max-width: 768px) {
+        .form-card {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="header-container">
+        <a href="/" class="logo-link" aria-label="Lovely home">
+          <svg
+            class="logo"
+            width="511"
+            height="511"
+            viewBox="216 0 511 511"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M391.899 0.000976562C428.722 -0.131135 462.914 11.193 491.098 30.6191L449.873 72.1416C432.815 62.5074 413.096 57.038 392.104 57.1133C364.568 57.2124 339.291 66.8353 319.382 82.8496L319.385 83.6768C303.147 96.9043 290.411 114.225 282.627 134.297C279.705 142.405 277.653 150.927 276.587 159.752L275.735 159.755C275.457 161.478 275.21 163.214 275 164.963L274.826 166.453C271.237 198.165 271.626 254.666 273.581 312.077C275.381 364.935 278.421 416.57 280.313 446.042C309.798 447.723 361.453 450.391 414.322 451.811C415.67 451.847 417.019 451.882 418.365 451.916L418.366 452.22L429.485 452.179C466.148 452.981 501.563 453.061 529.392 451.82L564.54 451.693C622.717 447.677 668.564 399.108 668.352 339.954C668.13 278.315 617.981 228.527 556.343 228.748C494.704 228.97 444.916 279.117 445.137 340.756C445.143 342.402 445.186 344.04 445.263 345.668L390.647 345.864C390.594 344.233 390.563 342.595 390.557 340.952C390.227 249.17 464.365 174.497 556.147 174.167C647.93 173.838 722.602 247.976 722.933 339.758C723.251 428.518 653.925 501.273 566.349 506.268C529.655 510.622 469.29 510.417 412.79 508.9C354.343 507.331 297.525 504.265 269.631 502.63H269.625C266.972 502.474 263.322 502.28 260.076 501.83C256.41 501.321 251.33 500.269 245.967 497.387H245.965C238.915 493.597 233.061 487.788 229.217 480.756C226.298 475.417 225.207 470.347 224.671 466.682C224.196 463.434 223.976 459.786 223.802 457.128H223.803C221.967 429.246 218.494 372.453 216.505 314.021C214.541 256.337 213.915 194.615 218.298 158.147C220.153 142.718 223.854 127.982 229.168 114.143C253.461 47.7583 317.075 0.270077 391.899 0.000976562Z"
+              fill="#A6B4FD"
+            />
+          </svg>
+          <svg
+            class="logo-text"
+            width="938"
+            height="180"
+            viewBox="0 654 938 180"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M411.274 791.792L470.854 656.492H492.086L412.574 833.823H410.191L331.005 656.492H351.912L411.274 791.792ZM222.697 654C272.094 654 312.5 694.406 312.5 743.911C312.5 793.091 272.094 833.39 222.589 833.39C173.409 833.389 133.003 793.091 133.003 743.911C133.003 694.406 173.409 654 222.697 654ZM19.7158 811.508H105.293V831.114H0V656.492H19.7158V811.508ZM637.98 675.883H555.11V731.129H626.932V750.845H555.11V811.508H637.98V831.114H535.396V656.492H637.98V675.883ZM711.189 811.508H796.768V831.114H691.475V656.492H711.189V811.508ZM866.399 734.921L915.797 656.492H938.004L876.149 756.911V831.114H856.542V756.911L794.904 656.492H817.003L866.399 734.921ZM222.589 673.824C184.242 673.824 152.936 705.347 152.936 743.803C152.936 782.15 184.241 813.457 222.589 813.457C261.153 813.457 292.568 782.15 292.568 743.803C292.568 705.347 261.153 673.824 222.589 673.824Z"
+              fill="white"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <div class="container">
+        <h1>Lovely Screening and Consent</h1>
+
+        <div class="intro-text">
+          <p>Thank you for your interest in trying Lovely, an app designed to help parents strengthen everyday connections with their children through short moments of play.</p>
+
+          <p><strong>We're currently inviting caregivers to join our Lovely First Circle 14-Day Early Access Period where you'll:</strong></p>
+
+          <ul class="benefits-list">
+            <li>Record 5 minutes of play with your child each day</li>
+            <li>Receive personalized feedback from Lovely</li>
+            <li>Around your 5th day of using Lovely, you'll be invited to a short 15-minute Zoom chat with one of our team members</li>
+            <li>Share brief reflections about your experience after two weeks</li>
+          </ul>
+
+          <p><strong>By completing this form, you are confirming that you:</strong></p>
+
+          <ul class="requirements-list">
+            <li>Are a parent or caregiver of a child between age 2-10 years old</li>
+            <li>Understand that participation involves daily play recordings and short surveys and/or interviews</li>
+            <li>Consent to the use of your data for research and app improvement purposes</li>
+          </ul>
+
+          <p style="margin-top: 1.5rem;"><strong>We're excited to learn from you and your family! Please complete the form below to get started.</strong></p>
+
+          <p style="margin-top: 1rem; font-size: 0.9375rem;">If you have any questions, please contact us at: <a href="mailto:firstcircle@lovely-ai.com" style="color: var(--primary);">firstcircle@lovely-ai.com</a></p>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+          <form id="screening-form">
+            <!-- Contact Information -->
+            <div class="form-section">
+              <h2 class="form-section-title">Contact Information</h2>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email <span class="required">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  required
+                  aria-required="true"
+                />
+                <div class="error-message" id="email-error">Please enter a valid email address</div>
+              </div>
+
+              <div class="form-group">
+                <label for="parent_name" class="form-label">Parent Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="parent_name"
+                  name="parent_name"
+                  class="form-input"
+                  required
+                  aria-required="true"
+                />
+                <div class="error-message" id="parent_name-error">Please enter your name</div>
+              </div>
+
+              <div class="form-group">
+                <label for="country" class="form-label">Country where you reside <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="country"
+                  name="country"
+                  class="form-input"
+                  required
+                  aria-required="true"
+                />
+                <div class="error-message" id="country-error">Please enter your country</div>
+              </div>
+
+              <div class="form-group">
+                <label for="state" class="form-label">What state/territory does your family reside? <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="state"
+                  name="state"
+                  class="form-input"
+                  required
+                  aria-required="true"
+                />
+                <div class="error-message" id="state-error">Please enter your state or territory</div>
+              </div>
+            </div>
+
+            <!-- Family Information -->
+            <div class="form-section">
+              <h2 class="form-section-title">Family Information</h2>
+
+              <div class="form-group">
+                <label class="form-label">Age of your child(ren): (check all that apply) <span class="required">*</span></label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="child_ages" value="Birth-2" class="checkbox-input" />
+                    Birth-2
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="child_ages" value="3-5" class="checkbox-input" />
+                    3-5
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="child_ages" value="6-10" class="checkbox-input" />
+                    6-10
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="child_ages" value="11-14" class="checkbox-input" />
+                    11-14
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="child_ages" value="15-18" class="checkbox-input" />
+                    15-18
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="child_ages" value="18+" class="checkbox-input" />
+                    18+
+                  </label>
+                </div>
+                <div class="error-message" id="child_ages-error">Please select at least one age range</div>
+              </div>
+
+              <div class="form-group">
+                <label for="education" class="form-label">Your highest level of education <span class="required">*</span></label>
+                <select id="education" name="education" class="form-select" required aria-required="true">
+                  <option value="">Select...</option>
+                  <option value="High school or less">High school or less</option>
+                  <option value="Trade or Technical School">Trade or Technical School</option>
+                  <option value="Some College or Associate's Degree">Some College or Associate's Degree</option>
+                  <option value="Bachelor's Degree">Bachelor's Degree</option>
+                  <option value="Graduate Degree or Higher">Graduate Degree or Higher</option>
+                </select>
+                <div class="error-message" id="education-error">Please select your education level</div>
+              </div>
+
+              <div class="form-group">
+                <label for="phone_type" class="form-label">What type of phone do you have? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="phone_type" value="iPhone (Apple)" class="radio-input" required />
+                    iPhone (Apple)
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="phone_type" value="Android" class="radio-input" required />
+                    Android
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="phone_type" value="Other" class="radio-input" required />
+                    Other
+                  </label>
+                </div>
+                <div class="error-message" id="phone_type-error">Please select your phone type</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">What languages do you speak to your child? (Select all that apply) <span class="required">*</span></label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="English" class="checkbox-input" />
+                    English
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Spanish" class="checkbox-input" />
+                    Spanish
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Haitian Creole" class="checkbox-input" />
+                    Haitian Creole
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Portuguese" class="checkbox-input" />
+                    Portuguese
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="French" class="checkbox-input" />
+                    French
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Arabic" class="checkbox-input" />
+                    Arabic
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Mandarin Chinese" class="checkbox-input" />
+                    Mandarin Chinese
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Cantonese" class="checkbox-input" />
+                    Cantonese
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Russian" class="checkbox-input" />
+                    Russian
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Hebrew" class="checkbox-input" />
+                    Hebrew
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="languages" value="Other" class="checkbox-input" />
+                    Other
+                  </label>
+                </div>
+                <div class="error-message" id="languages-error">Please select at least one language</div>
+              </div>
+            </div>
+
+            <!-- Participation -->
+            <div class="form-section">
+              <h2 class="form-section-title">Participation</h2>
+
+              <div class="form-group">
+                <label class="form-label">Are you willing to record short 5 minute daily play interactions for 2 weeks? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="willing_to_record" value="yes" class="radio-input" required />
+                    Yes
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="willing_to_record" value="no" class="radio-input" required />
+                    No
+                  </label>
+                </div>
+                <div class="error-message" id="willing_to_record-error">Please select an option</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Have you used any of the following parenting supports in the last 24 months? (Select all that apply) <span class="required">*</span></label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="parenting_supports" value="Live parenting classes or programs" class="checkbox-input" />
+                    Live parenting classes or programs (e.g., The Incredible Years, Triple P, PCIT)
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="parenting_supports" value="Online parenting programs or courses" class="checkbox-input" />
+                    Online parenting programs or courses
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="parenting_supports" value="Parenting apps" class="checkbox-input" />
+                    Parenting apps (e.g., Tinyhood, ParentLab, Sproutable)
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="parenting_supports" value="Online or social media parenting groups" class="checkbox-input" />
+                    Online or social media parenting groups
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="parenting_supports" value="Parenting books or guides" class="checkbox-input" />
+                    Parenting books or guides
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="parenting_supports" value="None" class="checkbox-input" />
+                    None
+                  </label>
+                </div>
+                <div class="error-message" id="parenting_supports-error">Please select at least one option</div>
+              </div>
+            </div>
+
+            <!-- App Usage Matrix -->
+            <div class="form-section">
+              <h2 class="form-section-title">Health & Wellness App Usage</h2>
+              <p style="margin-bottom: 1rem; color: var(--muted); font-size: 0.9375rem;">
+                How often do you use each of the following apps to track your habits, health, or wellness?
+              </p>
+
+              <!-- Desktop: Table view -->
+              <div class="table-container">
+                <table class="usage-table">
+                  <thead>
+                    <tr>
+                      <th>App/Service</th>
+                      <th>Never</th>
+                      <th>Rarely</th>
+                      <th>A few times a month</th>
+                      <th>About once a week</th>
+                      <th>A few times a week</th>
+                      <th>Almost daily</th>
+                      <th>Daily</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usage-table-body">
+                    <!-- Populated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Mobile: Dropdown list view -->
+              <div class="usage-list-mobile" id="usage-list-mobile">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Consent -->
+            <div class="form-section">
+              <h2 class="form-section-title">Consent to Participate</h2>
+
+              <p style="margin-bottom: 1.5rem;">
+                Please review the
+                <button type="button" class="btn-link" id="open-consent-modal">Consent to Participate</button>
+                agreement before signing below.
+              </p>
+
+              <div class="form-group">
+                <label class="checkbox-label" style="align-items: flex-start;">
+                  <input
+                    type="checkbox"
+                    id="consent_agreement"
+                    name="consent_agreement"
+                    class="checkbox-input"
+                    required
+                    aria-required="true"
+                    disabled
+                    style="margin-top: 0.25rem;"
+                  />
+                  <span>
+                    I have read and agree to the Consent to Participate agreement <span class="required">*</span>
+                  </span>
+                </label>
+                <div class="error-message" id="consent_agreement-error">You must agree to the consent to participate</div>
+              </div>
+
+              <div class="form-group">
+                <label for="signature" class="form-label">
+                  Electronic Signature <span class="required">*</span>
+                  <br />
+                  <span style="font-weight: 400; font-size: 0.875rem; color: var(--muted);">
+                    Type your full name below to serve as your electronic signature
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  id="signature"
+                  name="signature"
+                  class="form-input"
+                  placeholder="Type your full name"
+                  required
+                  aria-required="true"
+                />
+                <div class="error-message" id="signature-error">Please enter your signature</div>
+              </div>
+
+              <div class="form-group">
+                <label for="signature_date" class="form-label">Today's Date <span class="required">*</span></label>
+                <input
+                  type="date"
+                  id="signature_date"
+                  name="signature_date"
+                  class="form-input"
+                  required
+                  aria-required="true"
+                />
+                <div class="error-message" id="signature_date-error">Please select today's date</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submit-btn">Submit Form</button>
+          </form>
+
+          <!-- Success Message -->
+          <div class="success-message" id="success-message">
+            <h2>Thank You!</h2>
+            <p>Your screening and consent form has been submitted successfully.</p>
+            <p>Redirecting you to download the app...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Consent Modal -->
+    <div class="modal-overlay" id="consent-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Consent to Participate</h2>
+        </div>
+        <div class="modal-body" id="modal-body">
+          <p><strong>Re:</strong> Your participation in Demo App evaluation (the "Demo Testing") of a consumer App intended to help improve communication and interactions among members of a household (the "App") provided by Lovely Mind LLC (the "Company", "we", "our" or "us").</p>
+
+          <p>Dear Parent ("you"),</p>
+
+          <p>Thank you for agreeing to participate in the Demo Testing for our App. We, in our sole discretion, have provided you the App, which is designated as a Demo, pilot, evaluation, or a similar designation, available to you to try at your option at no charge to you. The App (on your phone) will be placed in the agreed-upon locations in your household for you to record brief conversations with the participants (approximately 5 minutes daily for two weeks) and provide information based on interactions among members of the household. In consideration of being permitted by us to receive the App and participate in the Demo Testing, you hereby acknowledge and agree to all the terms and conditions set forth in this letter (this "Letter"). You acknowledge and agree that your participation in the Demo Testing is subject to this Letter.</p>
+
+          <p><strong>Household Consent.</strong> IN ORDER TO PARTICIPATE IN THE DEMO TESTING, EVERY MEMBER OF YOUR HOUSEHOLD MUST AGREE TO THE TERMS OF THIS LETTER, INCLUDING AGREEING TO BE RECORDED BY THE APP. If any member of your household withdraws their consent, you will no longer be allowed to participate in the Demo Testing.</p>
+
+          <p><strong>Selection Criteria.</strong> By participating in the Demo Testing, Company has determined that you met the selection criteria to participate in this Demo Testing. If at any time, Company determines that you no longer meet the Company's selection criteria, Company can terminate your participation in the Demo Testing at any time.</p>
+
+          <p>By participating in the Demo Testing, you agree that, when requested by the Company, you will meet with a member of the App evaluation team, as designated by the Company. If you are deemed unfit or ineligible for the Demo Testing at any time, you will not be able to participate in the Demo Testing and any current Demo Testing in progress will be stopped immediately.</p>
+
+          <p><strong>Recording.</strong> YOU AGREE THAT THE APP MAY MONITOR AND RECORD CONVERSATIONS IN YOUR HOUSEHOLD AND THAT THE APP MAY PROVIDE CERTAIN INFORMATION BASED ON SUCH CONVERSATIONS. You are free to use or to ignore the information at your sole discretion. Company employees, contractors, and other agents may listen to your recorded conversations as part of the Demo Testing. Company may analyze recordings using artificial intelligence to provide additional information. You may disable and reenable recording at any time by following the instructions provided with the App.</p>
+
+          <p><strong>Ownership; Improvements; Recommendations.</strong> You agree that all right, title, and interest in and to the App shall be solely owned by the Company. Title of App does not transfer to you by your participation in the Demo Testing or for any other reason. You consent to the Company using de-identified versions of any recordings that occur during the Demo Testing to improve the App and to retain such recordings until you request their deletion. If you provide us any ideas or suggestions for enhancements and improvements ("Recommendations") to the App, we may freely use such recommendations without any payment obligations or restrictions.</p>
+
+          <p><strong>Term; Termination.</strong> Your participation in the Demo Testing will begin when you will receive the App. The Demo Testing will terminate approximately two weeks after your first recording with the App. Participation in the Demo Testing is entirely voluntary. You can terminate by notifying us in writing and deleting the App at any time from your mobile device. Upon termination of the Demo Testing, you will promptly (but no later than 30 days after termination) delete the App from your device. Notwithstanding the foregoing, we may terminate this Letter, your access to the App, or demand deletion of the App, in our sole discretion at any time, without any liability to you.</p>
+
+          <p><strong>No Warranties.</strong> As part of the Demo Testing, we are providing you the App is provided "AS-IS" without any warranty of any kind, including any warranty that the App is free from defects or hazardous conditions.</p>
+
+          <p><strong>NO MEDICAL ADVICE; INFORMATIONAL ONLY.</strong> NEITHER THE APP NOR ANY INFORMATION GIVEN BY THE APP HAS BEEN REVIEWED OR APPROVED BY ANY REGULATORY AGENCY FOR COMMERCIAL DISTRIBUTION OR COMMERCIAL USE. NEITHER THE APP NOR THE COMPANY (INCLUDING ITS WEBSITE AND APP EVALUATION TEAM) PROVIDE ANY PROFESSIONAL COUNSELING, MEDICAL ADVICE, DIAGNOSIS, TREATMENT OR OPINIONS. YOUR USE OF THE APP DOES NOT ESTABLISH A DOCTOR-PATIENT RELATIONSHIP BETWEEN YOU AND COMPANY. ALL MATERIALS, INCLUDING ANY INFORMATION, PROVIDED BY THE APP ARE PROVIDED FOR INFORMATIONAL PURPOSES ONLY AND DO NOT SERVE AS A SUBSTITUTE FOR ANY PROFESSIONAL ADVICE OR SERVICE. YOU ARE SOLELY RESPONSIBLE FOR YOUR USE OF THE APP AND ANY INFORMATION PROVIDED BY THE APP. If you have any questions regarding your health or a medical condition, you should always seek the advice of your physician or other qualified healthcare professional. In the case of a health emergency, seek immediate assistance from a healthcare professional. You should never delay obtaining medical advice or disregard any medical advice because of something the App or Company has communicated to you.</p>
+
+          <p><strong>NO ACCESS TO EMERGENCY SERVICES.</strong> You understand and acknowledge that the App is not a replacement for any two-way phone service and does not function as such. Neither the Company nor the App monitors the content of any recording for any other purpose outside of the Company's internal App evaluation, and is not responsible for any content, activity, communication, event, or circumstance that may take place within the household. You acknowledge and understand that the App is not designed or intended to be used to send or receive any emergency communications, or to communicate with any other third parties, or to record communication for any other purpose than for the Company's internal App evaluation as described herein.</p>
+
+          <p><strong>ACKNOWLEDGEMENT OF RISK.</strong> YOU ARE AWARE AND UNDERSTAND THAT THE DEMO TESTING IS A POTENTIALLY DANGEROUS ACTIVITY AND INVOLVES THE POTENTIAL RISK OF INJURY, DISABILITY, DEATH, OR PROPERTY DAMAGE. YOU AGREE TO FOLLOW ALL INSTRUCTIONS AND SAFETY INFORMATION WHEN USING THE APP. YOU ACKNOWLEDGE THAT ANY INJURIES THAT YOU SUSTAIN MAY RESULT FROM OR BE COMPOUNDED BY THE ACTIONS, OMISSIONS, OR NEGLIGENCE OF THE COMPANY, INCLUDING NEGLIGENT EMERGENCY RESPONSE OR RESCUE OPERATIONS OF THE COMPANY. NOTWITHSTANDING THE RISK, YOU ACKNOWLEDGE THAT YOU ARE VOLUNTARILY PARTICIPATING IN THE DEMO TESTING WITH KNOWLEDGE OF THE DANGER INVOLVED AND HEREBY AGREE TO ACCEPT AND ASSUME ANY AND ALL RISKS OF INJURY, DISABILITY, DEATH, OR PROPERTY DAMAGE ARISING FROM THE DEMO TESTING, WHETHER CAUSED BY THE ORDINARY NEGLIGENCE OF THE COMPANY OR OTHERWISE.</p>
+
+          <p><strong>Waiver of Claims.</strong> You hereby expressly waive and release any and all claims, whether now known or hereafter known, against the Company, and its officers, directors, employees, agents, affiliates, shareholders, successors, and assigns (collectively, "Releasees"), on account of injury, disability, death, or property damage arising out of or attributable to the Demo Testing, whether arising out of the ordinary negligence of the Company or any Releasees or otherwise, and further you expressly waive any right you have under Cal. Civ. Code Section 1542, which states: "A GENERAL RELEASE DOES NOT EXTEND TO CLAIMS THAT THE CREDITOR OR RELEASING PARTY DOES NOT KNOW OR SUSPECT TO EXIST IN HIS OR HER FAVOR AT THE TIME OF EXECUTING THE RELEASE AND THAT, IF KNOWN BY HIM OR HER, WOULD HAVE MATERIALLY AFFECTED HIS OR HER SETTLEMENT WITH THE DEBTOR OR RELEASED PARTY." You covenant not to make or bring any such claim against the Company or any other Releasee, and forever release and discharge the Company and all other Releasees from liability under such claims. This waiver and release does not extend to claims for gross negligence, willful misconduct, or any other liabilities that California law does not permit to be released by this Letter; PROVIDED THAT THE TOTAL LIABILITY OF THE COMPANY ARISING OUT OF OR RELATED TO THE Demo TESTING UNDER THIS LETTER WILL NOT EXCEED US $100 AND IN NO EVENT WILL THE COMPANY HAVE LIABILITY FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, EVEN IF ADVISED OF THE POSSIBILITY OF THESE DAMAGES.</p>
+
+          <p><strong>Indemnification.</strong> You shall defend, indemnify, and hold harmless the Company and all other Releasees against any and all losses, damages, liabilities, deficiencies, claims, actions, judgments, settlements, interest, awards, penalties, fines, costs, or expenses of whatever kind, including reasonable attorney fees, fees, the costs of enforcing any right to indemnification under this Letter, and the cost of pursuing any insurance providers, incurred by the Company or any other Releasees in a final non-appealable judgment, arising out or resulting from any claim of a third party related to your participation in the Demo Testing, including any claim related to your own negligence or the ordinary negligence of the Company.</p>
+
+          <p><strong>Miscellaneous.</strong> This Letter constitutes the sole and entire agreement between you and the Company with respect to the subject matter contained herein and supersedes all prior and contemporaneous understandings, Letters, representations, and warranties, both written and oral, with respect to such subject matter. If any term or provision of this Letter is invalid, illegal, or unenforceable in any jurisdiction, such invalidity, illegality, or unenforceability shall not affect any other term or provision of this Letter or invalidate or render unenforceable such term or provision in any other jurisdiction. This Letter is binding on and shall inure to the benefit of you and the Company and their respective successors and assigns. All matters arising out of or relating to this Letter shall be governed by and construed in accordance with the internal laws of the State of California without giving effect to any choice or conflict of law provision or rule (whether of the State of California or any other jurisdiction). Any claim or cause of action arising under this Letter may be brought only in the federal and state courts located in Alameda County, California and you hereby consent to the exclusive jurisdiction of such courts.</p>
+
+          <p><strong>Lovely Contact Information:</strong> For any questions or issues, please contact Lovely at: <a href="mailto:firstcircle@lovely-ai.com" style="color: var(--primary);">firstcircle@lovely-ai.com</a></p>
+        </div>
+        <div class="modal-footer">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+            <p class="scroll-notice" id="scroll-notice">Please scroll to the bottom to close</p>
+            <button type="button" class="modal-close-btn" id="close-modal-btn" disabled>Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Configuration
+      const BACKEND_URL =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+          ? 'http://localhost:3000'
+          : 'https://lovely-mind-api.onrender.com';
+
+      // App usage matrix apps
+      const USAGE_APPS = [
+        'Apple Health or Apple Fitness',
+        'Apple Watch',
+        'Garmin',
+        'Fitbit',
+        'Calm',
+        'Headspace',
+        'Noom',
+        'MyFitnessPal',
+        'Peloton',
+        'WeightWatchers (WW)',
+        'Oura ring',
+        'Samsung Health',
+        'Google Fit',
+        'BetterSleep or other sleep apps',
+        '10% Happier',
+        'Nike Training Club',
+        'Strava',
+        'Sleep Cycle',
+        'Breethe',
+        'Other',
+      ];
+
+      const USAGE_FREQUENCIES = [
+        'Never',
+        'Rarely',
+        'A few times a month',
+        'About once a week',
+        'A few times a week',
+        'Almost daily',
+        'Daily',
+      ];
+
+      // Populate app usage table (desktop)
+      const tableBody = document.getElementById('usage-table-body');
+      USAGE_APPS.forEach(app => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${app}</td>
+          ${USAGE_FREQUENCIES.map(
+            freq => `
+            <td>
+              <input
+                type="radio"
+                name="app_usage_${app.replace(/\s+/g, '_')}"
+                value="${freq}"
+                style="cursor: pointer;"
+                class="desktop-radio"
+              />
+            </td>
+          `
+          ).join('')}
+        `;
+        tableBody.appendChild(row);
+      });
+
+      // Populate app usage list (mobile)
+      const mobileList = document.getElementById('usage-list-mobile');
+      USAGE_APPS.forEach(app => {
+        const appKey = app.replace(/\s+/g, '_');
+        const item = document.createElement('div');
+        item.className = 'usage-item-mobile';
+        item.innerHTML = `
+          <label class="usage-item-label" for="mobile_app_usage_${appKey}">${app}</label>
+          <select
+            id="mobile_app_usage_${appKey}"
+            name="mobile_app_usage_${appKey}"
+            class="form-select mobile-select"
+            data-app="${app}"
+          >
+            ${USAGE_FREQUENCIES.map(freq => `<option value="${freq}">${freq}</option>`).join('')}
+          </select>
+        `;
+        mobileList.appendChild(item);
+      });
+
+      // Set today's date
+      document.getElementById('signature_date').valueAsDate = new Date();
+
+      // Consent Modal Logic
+      const modal = document.getElementById('consent-modal');
+      const modalBody = document.getElementById('modal-body');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const openBtn = document.getElementById('open-consent-modal');
+      const scrollNotice = document.getElementById('scroll-notice');
+      let canCloseModal = false;
+
+      openBtn.addEventListener('click', () => {
+        modal.classList.add('visible');
+        canCloseModal = false;
+        closeBtn.disabled = true;
+        closeBtn.classList.remove('can-close');
+        scrollNotice.style.display = 'block';
+        modalBody.scrollTop = 0;
+      });
+
+      modalBody.addEventListener('scroll', () => {
+        const isAtBottom = modalBody.scrollHeight - modalBody.scrollTop <= modalBody.clientHeight + 50;
+        if (isAtBottom && !canCloseModal) {
+          canCloseModal = true;
+          closeBtn.disabled = false;
+          closeBtn.classList.add('can-close');
+          scrollNotice.style.display = 'none';
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        if (canCloseModal) {
+          modal.classList.remove('visible');
+          // Enable the consent checkbox after viewing the consent
+          const consentCheckbox = document.getElementById('consent_agreement');
+          consentCheckbox.disabled = false;
+        }
+      });
+
+      // Close modal if clicking outside
+      modal.addEventListener('click', e => {
+        if (e.target === modal && canCloseModal) {
+          modal.classList.remove('visible');
+          // Enable the consent checkbox after viewing the consent
+          const consentCheckbox = document.getElementById('consent_agreement');
+          consentCheckbox.disabled = false;
+        }
+      });
+
+      // Form Validation & Submission
+      const form = document.getElementById('screening-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const successMessage = document.getElementById('success-message');
+
+      function showError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(`${fieldId}-error`);
+        if (field) field.classList.add('error');
+        if (error) {
+          error.textContent = message;
+          error.classList.add('visible');
+        }
+      }
+
+      function clearError(fieldId) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(`${fieldId}-error`);
+        if (field) field.classList.remove('error');
+        if (error) error.classList.remove('visible');
+      }
+
+      function validateForm() {
+        let isValid = true;
+
+        // Clear all errors
+        document.querySelectorAll('.error-message').forEach(el => el.classList.remove('visible'));
+        document.querySelectorAll('.form-input, .form-select').forEach(el => el.classList.remove('error'));
+
+        // Email
+        const email = document.getElementById('email').value.trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('email', 'Please enter a valid email address');
+          isValid = false;
+        }
+
+        // Parent Name
+        if (!document.getElementById('parent_name').value.trim()) {
+          showError('parent_name', 'Please enter your name');
+          isValid = false;
+        }
+
+        // Country
+        if (!document.getElementById('country').value.trim()) {
+          showError('country', 'Please enter your country');
+          isValid = false;
+        }
+
+        // State
+        if (!document.getElementById('state').value.trim()) {
+          showError('state', 'Please enter your state or territory');
+          isValid = false;
+        }
+
+        // Child Ages
+        const childAges = Array.from(document.querySelectorAll('input[name="child_ages"]:checked'));
+        if (childAges.length === 0) {
+          showError('child_ages', 'Please select at least one age range');
+          isValid = false;
+        }
+
+        // Education
+        if (!document.getElementById('education').value) {
+          showError('education', 'Please select your education level');
+          isValid = false;
+        }
+
+        // Phone Type
+        const phoneType = document.querySelector('input[name="phone_type"]:checked');
+        if (!phoneType) {
+          showError('phone_type', 'Please select your phone type');
+          isValid = false;
+        }
+
+        // Languages
+        const languages = Array.from(document.querySelectorAll('input[name="languages"]:checked'));
+        if (languages.length === 0) {
+          showError('languages', 'Please select at least one language');
+          isValid = false;
+        }
+
+        // Willing to Record
+        const willingToRecord = document.querySelector('input[name="willing_to_record"]:checked');
+        if (!willingToRecord) {
+          showError('willing_to_record', 'Please select an option');
+          isValid = false;
+        }
+
+        // Parenting Supports
+        const parentingSupports = Array.from(document.querySelectorAll('input[name="parenting_supports"]:checked'));
+        if (parentingSupports.length === 0) {
+          showError('parenting_supports', 'Please select at least one option');
+          isValid = false;
+        }
+
+        // Consent Agreement
+        const consentAgreement = document.getElementById('consent_agreement');
+        if (!consentAgreement.checked) {
+          showError('consent_agreement', 'You must agree to the consent to participate');
+          isValid = false;
+        }
+
+        // Signature
+        if (!document.getElementById('signature').value.trim()) {
+          showError('signature', 'Please enter your signature');
+          isValid = false;
+        }
+
+        // Date
+        if (!document.getElementById('signature_date').value) {
+          showError('signature_date', 'Please select today\'s date');
+          isValid = false;
+        }
+
+        return isValid;
+      }
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+
+        if (!validateForm()) {
+          // Scroll to first error
+          const firstError = document.querySelector('.error-message.visible');
+          if (firstError) {
+            firstError.closest('.form-group').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        // Get user UUID from localStorage
+        const uuid = localStorage.getItem('lovely_user_uuid');
+        if (!uuid) {
+          alert('Please register first before completing the screening form.');
+          window.location.href = '/';
+          return;
+        }
+
+        // Disable submit button
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        try {
+          // Collect form data
+          const formData = {
+            uuid,
+            email: document.getElementById('email').value.trim(),
+            parent_name: document.getElementById('parent_name').value.trim(),
+            country: document.getElementById('country').value.trim(),
+            state: document.getElementById('state').value.trim(),
+            child_ages: Array.from(document.querySelectorAll('input[name="child_ages"]:checked')).map(
+              el => el.value
+            ),
+            education: document.getElementById('education').value,
+            phone_type: document.querySelector('input[name="phone_type"]:checked').value,
+            languages: Array.from(document.querySelectorAll('input[name="languages"]:checked')).map(el => el.value),
+            willing_to_record: document.querySelector('input[name="willing_to_record"]:checked').value === 'yes',
+            parenting_supports: Array.from(document.querySelectorAll('input[name="parenting_supports"]:checked')).map(
+              el => el.value
+            ),
+            app_usage: {},
+            signature: document.getElementById('signature').value.trim(),
+            signature_date: document.getElementById('signature_date').value,
+          };
+
+          // Collect app usage data
+          // Check if we're on mobile or desktop and collect accordingly
+          const isMobile = window.innerWidth <= 768;
+
+          USAGE_APPS.forEach(app => {
+            const appKey = app.replace(/\s+/g, '_');
+
+            if (isMobile) {
+              // Get value from mobile select dropdown
+              const select = document.getElementById(`mobile_app_usage_${appKey}`);
+              formData.app_usage[app] = select ? select.value : 'Never';
+            } else {
+              // Get value from desktop radio buttons
+              const selected = document.querySelector(`input[name="app_usage_${appKey}"]:checked`);
+              formData.app_usage[app] = selected ? selected.value : 'Never';
+            }
+          });
+
+          // Submit to backend
+          const response = await fetch(`${BACKEND_URL}/api/public/screening-consent`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.error || 'Failed to submit form');
+          }
+
+          // Success! Store consent completion flag
+          localStorage.setItem('lovely_consent_completed', 'true');
+
+          // Show success message
+          form.style.display = 'none';
+          successMessage.classList.add('visible');
+
+          // Redirect to app page after 2 seconds
+          setTimeout(() => {
+            window.location.href = '/app/';
+          }, 2000);
+        } catch (error) {
+          console.error('Form submission error:', error);
+          alert('Failed to submit form. Please try again.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Form';
+        }
+      });
+
+      // Clear errors on input
+      document.querySelectorAll('.form-input, .form-select').forEach(el => {
+        el.addEventListener('input', () => clearError(el.id));
+        el.addEventListener('change', () => clearError(el.id));
+      });
+
+      // Clear error when consent checkbox is checked
+      document.getElementById('consent_agreement').addEventListener('change', () => {
+        clearError('consent_agreement');
+      });
+    </script>
+
+    <!-- Protection: Check if user is registered before showing form -->
+    <script>
+      (async function () {
+        const BACKEND_URL =
+          window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? 'http://localhost:3000'
+            : 'https://lovely-mind-api.onrender.com';
+
+        const uuid = localStorage.getItem('lovely_user_uuid');
+
+        if (!uuid) {
+          alert('Please register first before accessing the screening and consent form.');
+          window.location.href = '/';
+          return;
+        }
+
+        // Check consent status from API
+        try {
+          const response = await fetch(`${BACKEND_URL}/api/public/user-status`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ uuid }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success && data.consent_completed) {
+            // User has already completed consent, redirect to app download page
+            window.location.href = '/app/';
+            return;
+          }
+
+          // If consent not completed, show the form (page will continue loading normally)
+        } catch (error) {
+          console.error('Error checking consent status:', error);
+          // If API call fails, continue showing the form (graceful degradation)
+        }
+      })();
+    </script>
+  </body>
+</html>

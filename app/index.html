@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lovely - Download App</title>
+    <meta name="description" content="Download the Lovely app" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="shortcut icon" href="../favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Lovely" />
+    <link rel="manifest" href="../site.webmanifest" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #0a0a0a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      }
+
+      .container {
+        text-align: center;
+        padding: 2rem;
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .logo {
+        max-width: 300px;
+        width: 100%;
+        height: auto;
+        opacity: 0;
+        animation: fadeIn 1s ease-in forwards;
+        margin-bottom: 3rem;
+      }
+
+      .content {
+        opacity: 0;
+        animation: fadeIn 1s ease-in 0.3s forwards;
+      }
+
+      .heading {
+        color: #ffffff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .subheading {
+        color: #9ca3af;
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        line-height: 1.5;
+      }
+
+      .qr-code-container {
+        margin: 2rem auto;
+      }
+
+      .qr-code-container img {
+        width: 200px;
+        height: 200px;
+        border-radius: 12px;
+        border: 2px solid #334155;
+      }
+
+      .qr-caption {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      .download-button {
+        display: inline-block;
+        background-color: #a6b4fd;
+        color: #0b1220;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.125rem;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-top: 1rem;
+      }
+
+      .download-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(166, 180, 253, 0.4);
+      }
+
+      .download-button:focus {
+        outline: 3px solid #a7f3d0;
+        outline-offset: 3px;
+      }
+
+      /* Platform selection styles */
+      .platform-selector {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        justify-content: center;
+      }
+
+      .platform-button {
+        background-color: #1e293b;
+        color: #e2e8f0;
+        border: 2px solid #334155;
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        min-width: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .platform-button:hover {
+        border-color: #a6b4fd;
+        background-color: #2d3748;
+        transform: translateY(-2px);
+      }
+
+      .platform-button.selected {
+        background-color: #a6b4fd;
+        color: #0b1220;
+        border-color: #a6b4fd;
+      }
+
+      .platform-button:focus {
+        outline: 3px solid #a7f3d0;
+        outline-offset: 3px;
+      }
+
+      .platform-icon {
+        font-size: 1.5rem;
+      }
+
+      .download-section {
+        display: none;
+      }
+
+      .download-section.active {
+        display: block;
+        opacity: 0;
+        animation: fadeIn 0.5s ease-in forwards;
+      }
+
+      .instructions {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: left;
+      }
+
+      .instructions-title {
+        color: #a6b4fd;
+        font-weight: 700;
+        font-size: 1.125rem;
+        margin-bottom: 1rem;
+      }
+
+      .instructions-text {
+        color: #cbd5e1;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+      }
+
+      .instructions-text:last-child {
+        margin-bottom: 0;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .logo {
+          max-width: 200px;
+        }
+
+        .heading {
+          font-size: 1.25rem;
+        }
+
+        .subheading {
+          font-size: 0.9375rem;
+        }
+
+        .qr-code-container {
+          display: none;
+        }
+
+        .platform-selector {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .platform-button {
+          width: 100%;
+        }
+      }
+
+      @media (min-width: 769px) {
+        .download-button {
+          display: none;
+        }
+      }
+    </style>
+    <!-- Mixpanel (async loader + init) -->
+    <script>
+      (function (f, b) {
+        if (!b.__SV) {
+          var e, g, i, h;
+          window.mixpanel = b;
+          b._i = [];
+          b.init = function (a, c, d) {
+            function k(a, b) {
+              var c = b.split('.');
+              2 == c.length && ((a = a[c[0]]), (b = c[1]));
+              a[b] = function () {
+                a.push([b].concat(Array.prototype.slice.call(arguments, 0)));
+              };
+            }
+            var j = b;
+            'undefined' !== typeof d ? (j = b[d] = []) : (d = 'mixpanel');
+            j.people = j.people || [];
+            j.toString = function (a) {
+              var b = 'mixpanel';
+              'mixpanel' !== d && (b += '.' + d);
+              a || (b += ' (stub)');
+              return b;
+            };
+            j.people.toString = function () {
+              return j.toString(1) + '.people (stub)';
+            };
+            i =
+              'disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset opt_in_batch opt_out_batch has_opted_in has_opted_out clear_opt_in_out people.set people.set_once people.unset people.increment people.append people.track_charge people.clear_charges people.delete_user people.remove'.split(
+                ' ',
+              );
+            for (h = 0; h < i.length; h++) k(j, i[h]);
+            b._i.push([a, c, d]);
+          };
+          b.__SV = 1.2;
+          e = f.createElement('script');
+          e.type = 'text/javascript';
+          e.async = !0;
+          e.src =
+            'undefined' !== typeof MIXPANEL_CUSTOM_LIB_URL
+              ? MIXPANEL_CUSTOM_LIB_URL
+              : 'https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js';
+          g = f.getElementsByTagName('script')[0];
+          g.parentNode.insertBefore(e, g);
+        }
+      })(document, window.mixpanel || []);
+
+      // --- Initialize Mixpanel with YOUR token ---
+      mixpanel.init('548933a907fee3b8e85efb90e769c49d', {
+        debug: true, // You can set this to false for production
+        track_pageview: false, // You are tracking this manually
+      });
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <img src="../logo.svg" alt="Lovely" class="logo" />
+
+      <div class="content">
+        <!-- Platform Selection -->
+        <div id="platform-selector" class="platform-selector">
+          <button
+            id="ios-button"
+            class="platform-button"
+            onclick="selectPlatform('ios')"
+            aria-label="Select iOS platform"
+          >
+            <span class="platform-icon"></span>
+            <span>iOS</span>
+          </button>
+          <button
+            id="android-button"
+            class="platform-button"
+            onclick="selectPlatform('android')"
+            aria-label="Select Android platform"
+          >
+            <span class="platform-icon"></span>
+            <span>Android</span>
+          </button>
+        </div>
+
+        <!-- iOS Download Section -->
+        <div id="ios-section" class="download-section">
+          <!-- QR Code (shown on desktop only) -->
+          <div class="qr-code-container">
+            <img src="../testflight-qr.png" alt="QR code to download Lovely app from TestFlight" />
+            <p class="qr-caption">Scan with your iPhone to download the app</p>
+          </div>
+
+          <!-- Download Button (shown on mobile only) -->
+          <a
+            href="https://testflight.apple.com/join/Kx4s3V7E"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="download-button"
+          >
+            Get the App
+          </a>
+        </div>
+
+        <!-- Android Download Section -->
+        <div id="android-section" class="download-section">
+          <!-- Installation Instructions -->
+          <div class="instructions">
+            <h3 class="instructions-title">Installation Instructions</h3>
+            <p class="instructions-text">
+              <strong>Android 8.0 and higher:</strong> Navigate to the "Install unknown apps" system settings screen to
+              enable app installations from your browser.
+            </p>
+            <p class="instructions-text">
+              <strong>Android 7.1.1 and lower:</strong> Go to Settings → Security and enable "Unknown sources".
+            </p>
+          </div>
+
+          <!-- QR Code (shown on desktop only) -->
+          <div class="qr-code-container">
+            <img src="../android-qr.png" alt="QR code to download Lovely app APK" />
+            <p class="qr-caption">Scan with your Android phone to download the app</p>
+          </div>
+
+          <!-- Download Button (shown on mobile only) -->
+          <a id="android-download" href="" target="_blank" rel="noopener noreferrer" class="download-button" download>
+            Download APK
+          </a>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Protection: Check if user is registered and has completed consent
+      (async function () {
+        const BACKEND_URL =
+          window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+            ? 'http://localhost:3000'
+            : 'https://lovely-mind-api.onrender.com';
+
+        const uuid = localStorage.getItem('lovely_user_uuid');
+
+        if (!uuid) {
+          alert('Please register first to access the app.');
+          window.location.href = '/';
+          return;
+        }
+
+        // Check consent status from API
+        try {
+          const response = await fetch(`${BACKEND_URL}/api/public/user-status`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ uuid }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success) {
+            alert('Unable to verify your account. Please register again.');
+            window.location.href = '/';
+            return;
+          }
+
+          if (!data.consent_completed) {
+            alert('Please complete the screening and consent form to access the app.');
+            window.location.href = '/screening-and-consent/';
+            return;
+          }
+
+          // User has completed consent, allow access to app download page
+        } catch (error) {
+          console.error('Error checking consent status:', error);
+          alert('Unable to verify your account. Please try again.');
+          window.location.href = '/';
+        }
+      })();
+    </script>
+    <script>
+      // Configuration
+      // NOTE: ANDROID_APK_URL points to the latest release from the public lovely-mind-releases repository.
+      // The /latest/download/ URL automatically redirects to the most recent release.
+      // This URL never needs to be updated as new versions are released.
+      const ANDROID_APK_URL =
+        'https://github.com/LvlyAI/lovely-mind-releases/releases/latest/download/lovely-app.apk';
+
+      // Platform detection and selection
+      (function () {
+        let selectedPlatform = null;
+
+        // Detect platform
+        function detectPlatform() {
+          const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+          if (/android/i.test(userAgent)) {
+            return 'android';
+          }
+
+          if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+            return 'ios';
+          }
+
+          // Default to iOS for desktop (since most users will have iPhones)
+          return 'ios';
+        }
+
+        // Select platform
+        window.selectPlatform = function (platform) {
+          selectedPlatform = platform;
+
+          // Update button states
+          document.getElementById('ios-button').classList.toggle('selected', platform === 'ios');
+          document.getElementById('android-button').classList.toggle('selected', platform === 'android');
+
+          // Show appropriate download section
+          document.getElementById('ios-section').classList.toggle('active', platform === 'ios');
+          document.getElementById('android-section').classList.toggle('active', platform === 'android');
+
+          // Track selection
+          if (typeof mixpanel !== 'undefined') {
+            mixpanel.track('Platform Selected', { platform });
+          }
+        };
+
+        // Set Android download link
+        function setupAndroidDownload() {
+          document.getElementById('android-download').href = ANDROID_APK_URL;
+        }
+
+        // Initialize on page load
+        const detectedPlatform = detectPlatform();
+        selectPlatform(detectedPlatform);
+        setupAndroidDownload();
+
+        // Track page view
+        if (typeof mixpanel !== 'undefined') {
+          mixpanel.track_pageview({ detected_platform: detectedPlatform });
+        }
+      })();
+    </script>
+  </body>
+</html>
